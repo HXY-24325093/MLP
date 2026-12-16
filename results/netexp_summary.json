@@ -1,0 +1,37 @@
+{
+  "base": {
+    "mean_total_ms": 3.921,
+    "p95_total_ms": 6.008,
+    "mean_wait_yhat_ms": 1.258,
+    "mean_wait_bwd_ms": 2.461,
+    "steps": 3000
+  },
+  "delay10": {
+    "mean_total_ms": 89.84,
+    "p95_total_ms": 93.951,
+    "mean_wait_yhat_ms": 43.935,
+    "mean_wait_bwd_ms": 45.724,
+    "steps": 3000
+  },
+  "jitter": {
+    "mean_total_ms": 89.961,
+    "p95_total_ms": 109.127,
+    "mean_wait_yhat_ms": 44.039,
+    "mean_wait_bwd_ms": 45.735,
+    "steps": 3000
+  },
+  "loss1": {
+    "mean_total_ms": 22.706,
+    "p95_total_ms": 212.479,
+    "mean_wait_yhat_ms": 11.312,
+    "mean_wait_bwd_ms": 11.178,
+    "steps": 3000
+  },
+  "rate2m": {
+    "mean_total_ms": 23.967,
+    "p95_total_ms": 26.487,
+    "mean_wait_yhat_ms": 11.215,
+    "mean_wait_bwd_ms": 12.586,
+    "steps": 3000
+  }
+}

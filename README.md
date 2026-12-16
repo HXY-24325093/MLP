@@ -76,5 +76,14 @@ cd ~/distributed_mlp/P && nohup python3 controller.py > run.log 2>&1 &
 
 ## 网络实验（tc netem）
 
-通过在 P/B/C/D 的网卡上注入 `tc netem` 限速/时延/抖动/丢包，量化网络质量对分布式训练的影响：
-场景包括基线、时延 +10ms、抖动、丢包 1%、限速 2Mbps。
+通过在 P/B/C/D 四台节点的网卡出向注入 `tc netem`，量化网络质量对分布式训练的影响。
+每步训练包含前向链 P→B→C→D→P 与反向链 D→C→B 的串行跨节点往返，因此对时延高度敏感。
+每个场景运行 1 epoch × 3000 步，结果见 `results/netexp_summary.json` 与 `results/fig_netexp.png`。
+
+| 场景 | 平均单步耗时 | p95 | 说明 |
+|---|---:|---:|---|
+| 基线 | 3.92 ms | 6.0 ms | VMnet 交换机直连，无注入 |
+| 时延 +10ms | 89.8 ms | 94.0 ms | ~7 次串行往返，时延放大 ~23 倍 |
+| 抖动 10±4ms | 90.0 ms | 109.1 ms | 均值近似，尾部明显恶化 |
+| 丢包 1% | 22.7 ms | 212.5 ms | TCP 重传导致长尾（p95 >200ms） |
+| 限速 2Mbps | 24.0 ms | 26.5 ms | 排队时延稳定增加 ~20ms |
