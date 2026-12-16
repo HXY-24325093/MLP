@@ -1,0 +1,4 @@
+_tmp_*
+_pdf_pages/
+__pycache__/
+*.pyc
